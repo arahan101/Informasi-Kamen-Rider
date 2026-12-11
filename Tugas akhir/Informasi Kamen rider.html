@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informasi Kamen Rider: Kuuga sampai Myth</title>
+  <style>
+:root { --accent:#e5e5e5; --bg:#060606; --line:#f2f2f2; --muted:#a8a8a8; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:#f4f4f4; font-family:"Segoe UI",system-ui,sans-serif; display:flex; min-height:100vh; }
+
+/* MENU (kiri) */
+.menu { width:240px; flex-shrink:0; height:100vh; position:sticky; top:0; overflow-y:auto;
+  border-right:2px solid var(--line); }
+.menu h2 { padding:22px 20px; font-size:1.6rem; border-bottom:2px solid var(--line); }
+.menu a { display:block; padding:10px 20px; color:var(--muted); text-decoration:none;
+  border-left:4px solid transparent; font-size:.95rem; cursor:pointer; }
+.menu a small { color:#666; margin-left:6px; }
+.menu a:hover { color:#fff; background:#141414; }
+.menu a.active { color:#fff; background:#141414; border-left-color:var(--accent); }
+.menu .home { font-weight:700; color:#fff; border-bottom:1px solid #222; margin-bottom:6px; }
+.menu .grup { padding:14px 20px 6px; font-size:.8rem; color:#777; }
+
+/* BANNER + KONTEN (kanan) */
+.main { flex:1; min-width:0; }
+.banner { padding:22px 32px; border-bottom:2px solid var(--line); position:relative; min-height:150px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  background-image:linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.25) 100%), var(--banner, linear-gradient(#0b0b0b,#0b0b0b));
+  background-size:cover; background-position:center; }
+.banner h1, .banner p { text-shadow:0 2px 8px rgba(0,0,0,.8); }
+.banner h1 { font-size:2rem; letter-spacing:.5px; }
+.banner p { color:var(--muted); margin-top:4px; }
+.burger { display:none; position:absolute; right:16px; top:20px; background:none; color:#fff;
+  border:1px solid #555; font-size:1.3rem; padding:4px 12px; border-radius:6px; }
+.content { padding:32px; max-width:1000px; }
+
+.hero { display:flex; gap:32px; flex-wrap:wrap; }
+.foto { width:360px; max-width:100%; aspect-ratio:2/3; border:2px solid var(--accent); border-radius:6px;
+  overflow:hidden; background:linear-gradient(160deg,#111,#000); display:flex; align-items:center;
+  justify-content:center; text-align:center; color:var(--muted); padding:16px; }
+.foto img { width:100%; height:100%; object-fit:contain; /* ganti 'contain' jadi 'cover' kalau mau gambar penuh tanpa sisi hitam */ display:block; }
+.info { flex:1; min-width:260px; }
+.info h2 { font-size:2.4rem; border-bottom:3px solid var(--accent); padding-bottom:8px; margin-bottom:14px; }
+.meta { color:var(--muted); margin-bottom:16px; line-height:1.7; }
+.meta b { color:#fff; }
+h3 { margin:26px 0 10px; font-size:1.15rem; }
+.sinopsis { line-height:1.75; color:#ddd; max-width:70ch; }
+
+.forms { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; }
+.forms div { border:1px solid #333; border-left:4px solid var(--accent); padding:10px 12px;
+  border-radius:4px; background:#0f0f0f; }
+.forms strong { display:block; margin-bottom:2px; }
+.forms span { color:var(--muted); font-size:.85rem; }
+
+.nav-bawah { display:flex; justify-content:space-between; margin-top:36px; gap:10px; }
+.nav-bawah button { background:none; color:#fff; border:1px solid #444; padding:10px 16px;
+  border-radius:6px; cursor:pointer; font:inherit; }
+.nav-bawah button:hover { border-color:var(--accent); }
+
+.era-judul { margin:0 0 10px; font-size:1.5rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; margin-bottom:26px; }
+.grid button { text-align:left; background:#0f0f0f; color:#fff; border:1px solid #333;
+  border-top:4px solid var(--c); padding:12px; border-radius:4px; cursor:pointer; font:inherit; }
+.grid button:hover { background:#181818; }
+.grid small { display:block; color:var(--muted); margin-top:3px; }
+
+a:focus-visible, button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+
+@media (max-width:760px) {
+  .menu { position:fixed; z-index:10; left:-260px; transition:left .2s; background:#050505; }
+  .menu.open { left:0; }
+  .burger { display:block; }
+  .content { padding:20px; }
+}
+@media (prefers-reduced-motion:reduce) { .menu { transition:none; } }
+
+
+/* ===== HALAMAN UTAMA ===== */
+.beranda-hero { position:relative; border:1px solid #2a2a2a; border-radius:10px; padding:40px 32px; margin-bottom:28px;
+  background-image:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.88)),
+    var(--banner, radial-gradient(circle at 85% 20%, rgba(229,57,53,.28), transparent 45%));
+  background-color:#0b0b0b; background-size:cover; background-position:center; overflow:hidden; }
+.beranda-hero .kecil { color:var(--muted); letter-spacing:3px; font-size:.8rem; text-transform:uppercase; }
+.beranda-hero h2 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.05; margin:10px 0 12px; letter-spacing:1px; }
+.beranda-hero h2 span { color:#e53935; }
+.beranda-hero p { color:#ccc; max-width:58ch; line-height:1.7; }
+.stat { display:flex; gap:28px; flex-wrap:wrap; margin:22px 0; }
+.stat div { border-left:3px solid #e53935; padding-left:12px; }
+.stat b { display:block; font-size:1.7rem; }
+.stat span { color:var(--muted); font-size:.85rem; }
+.tombol { display:flex; gap:10px; flex-wrap:wrap; }
+.tombol button { font:inherit; cursor:pointer; padding:11px 20px; border-radius:6px; border:1px solid #fff; color:#fff; background:none; }
+.tombol .utama { background:#e53935; border-color:#e53935; font-weight:600; }
+.tombol button:hover { transform:translateY(-2px); }
+.cari { width:100%; max-width:380px; padding:11px 14px; margin-bottom:22px; background:#0f0f0f; color:#fff;
+  border:1px solid #444; border-radius:6px; font:inherit; }
+.cari:focus { outline:2px solid #e53935; border-color:#e53935; }
+.era-judul { display:flex; align-items:baseline; gap:12px; border-bottom:1px solid #222; padding-bottom:8px; margin:6px 0 16px; }
+.era-judul small { color:var(--muted); font-weight:400; font-size:.9rem; }
+.kartu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-bottom:30px; }
+.kartu { position:relative; padding:0; text-align:left; background:#0f0f0f; color:#fff; border:1px solid #2a2a2a;
+  border-bottom:4px solid var(--c); border-radius:8px; overflow:hidden; cursor:pointer; font:inherit;
+  transition:transform .18s, box-shadow .18s; }
+.kartu:hover { transform:translateY(-5px); box-shadow:0 10px 24px rgba(0,0,0,.6), 0 0 0 1px var(--c); }
+.kartu .thumb { aspect-ratio:3/4; background:linear-gradient(160deg,#1a1a1a,#000); }
+.kartu .thumb img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.kartu .teks { padding:10px 12px; }
+.kartu .teks b { display:block; font-size:.95rem; }
+.kartu .teks small { color:var(--muted); }
+.kosong { color:var(--muted); display:none; }
+@media (prefers-reduced-motion:reduce) { .kartu, .tombol button { transition:none; } }
+
+/* ===== LOGO ===== */
+.menu a { display:flex; align-items:center; gap:10px; }
+.menu a small { margin-left:auto; }
+.menu-logo { width:26px; height:26px; object-fit:contain; flex-shrink:0; }
+.menu .home { gap:0; }
+.kartu .thumb { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:16px;
+  background:radial-gradient(circle at 50% 40%, #1c1c1c, #050505); }
+.kartu .thumb img.logo-kartu { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+
+/* ===== VIDEO HENSHIN ===== */
+.video-box { max-width:760px; border:2px solid var(--accent); border-radius:8px; overflow:hidden; background:#000; }
+.video-box video { width:100%; max-height:70vh; display:block; background:#000; }
+.video-kosong { padding:40px 20px; text-align:center; color:var(--muted); line-height:1.7; background:#0b0b0b; }
+</style>
+</head>
+<body>
+  <aside class="menu" id="menu">
+    <h2>Menu</h2>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main class="main">
+    <header class="banner">
+      <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+      <h1>Informasi Kamen Rider</h1>
+      <p>Dari Kuuga (2000) sampai Myth (2026)</p>
+    </header>
+    <section class="content" id="content"></section>
+  </main>
+
+  <script>
+/* ====== DATA ======
+   Foto: taruh gambar di folder images/ dengan nama sesuai "img" (contoh images/kuuga.jpg).
+   Kalau gambar belum ada, tampil kotak placeholder. */
+const RIDERS = [
+ // ---------- ERA HEISEI ----------
+ {id:"kuuga",n:"Kuuga",y:2000,era:"Heisei",c:"#d62828",p:"Yusuke Godai",
+  s:"Suku kuno Grongi bangkit kembali dan memburu manusia lewat 'permainan' pembunuhan. Yusuke Godai, petualang yang selalu tersenyum, memakai sabuk Arcle dari peninggalan kuno dan menjadi Kuuga demi melindungi senyum orang-orang. Ia bekerja sama dengan kepolisian.",
+  f:[["Mighty","Bentuk dasar, merah, seimbang"],["Dragon","Biru, gesit dan lincah"],["Pegasus","Hijau, indra tajam"],["Titan","Ungu, kuat dan tahan banting"],["Rising","Versi penguat tiap form"],["Ultimate","Bentuk hitam, kekuatan penuh"]]},
+ {id:"agito",n:"Agito",y:2001,era:"Heisei",c:"#e0a800",p:"Shouichi Tsugami",
+  s:"Makhluk misterius bernama Unknown mulai membunuh dengan cara yang mustahil. Shouichi Tsugami, pria yang kehilangan ingatan, berubah menjadi Agito. Ia bersama Kamen Rider Gills dan G3 dari kepolisian terseret dalam misteri asal-usul kekuatan manusia super.",
+  f:[["Ground","Bentuk dasar, emas"],["Flame","Tangan kiri kuat, kekuatan serang"],["Storm","Tangan kanan kuat, kecepatan"],["Trinity","Gabungan ketiga kekuatan"],["Shining","Bentuk puncak"]]},
+ {id:"ryuki",n:"Ryuki",y:2002,era:"Heisei",c:"#c1121f",p:"Shinji Kido",
+  s:"Di Mirror World, 13 Rider bertarung dalam Rider War. Pemenang terakhir akan mendapatkan satu permintaan terkabul. Shinji Kido, jurnalis muda, menjadi Ryuki dan berusaha menghentikan perang itu tanpa harus saling membunuh.",
+  f:[["Ryuki","Naga merah, Dragvisor"],["Ryuki Survive","Bentuk penguat"],["Knight","Rider kelelawar hitam"],["Zolda","Rider banteng, penembak"],["Ouja","Rider kobra"]]},
+ {id:"555",n:"555 (Faiz)",y:2003,era:"Heisei",c:"#ffd60a",p:"Takumi Inui",
+  s:"Manusia yang mati bisa bangkit menjadi Orphnoch, makhluk yang diam-diam menyusup di antara manusia. Takumi Inui, pemuda canggung dan baik hati, mendapat sabuk Faiz Gear dan terseret dalam perebutan sabuk serta konflik antara manusia dan Orphnoch.",
+  f:[["Faiz","Bentuk dasar, garis Photon Blood merah"],["Accel Form","Kecepatan tinggi, waktu terbatas"],["Blaster Form","Kekuatan tembak besar"],["Kaixa","Rider sabuk 555 versi lain"],["Delta","Rider sabuk Delta"]]},
+ {id:"blade",n:"Blade",y:2004,era:"Heisei",c:"#2a6fdb",p:"Kazuma Kenzaki",
+  s:"Undead, makhluk abadi berbasis kartu, dikurung oleh organisasi BOARD. Ketika mereka lepas, Kazuma Kenzaki memakai sabuk Blade untuk menyegel mereka kembali. Ia bertarung bersama Garren, Chalice, dan Leangle, sambil menghadapi takdir Joker.",
+  f:[["Blade","Bentuk dasar, kartu Spade"],["Jack Form","Bentuk lanjutan"],["King Form","Bentuk puncak 13 kartu"],["Garren / Chalice / Leangle","Rider pendukung"]]},
+ {id:"hibiki",n:"Hibiki",y:2005,era:"Heisei",c:"#7b2cbf",p:"Hibiki",
+  s:"Para Oni adalah pejuang yang melatih diri dengan musik dan 'Ongeki' untuk melawan monster Makamou. Asumu Tachibana mengenal Hibiki dan belajar menjadi Oni sambil menghadapi pilihan hidupnya.",
+  f:[["Hibiki","Oni utama, drum Ongekibou"],["Hibiki Kurenai","Bentuk penguat"],["Armed Hibiki","Bentuk bersenjata"],["Ibuki / Todoroki","Oni pendukung"]]},
+ {id:"kabuto",n:"Kabuto",y:2006,era:"Heisei",c:"#e63946",p:"Souji Tendou",
+  s:"Meteor jatuh membawa Worm, makhluk yang meniru wujud manusia. Organisasi ZECT membuat sistem Rider. Souji Tendou yang percaya diri dan serba bisa menjadi Kabuto, bertarung bersama Gatack, Drake, dan Sasword.",
+  f:[["Masked Form","Armor penuh, berat dan kuat"],["Rider Form","Armor dilepas, cepat"],["Hyper Form","Bentuk puncak, Hyper Clock Up"],["Gatack / Drake","Rider pendukung"]]},
+ {id:"den-o",n:"Den-O",y:2007,era:"Heisei",c:"#e63946",p:"Ryotaro Nogami",
+  s:"Imagin, makhluk dari masa depan, merasuki manusia dan mengubah masa lalu. Ryotaro Nogami yang sial dirasuki Momotaros dan menjadi Den-O. Ia memakai kereta waktu DenLiner untuk menjaga sejarah.",
+  f:[["Sword Form","Momotaros"],["Rod Form","Urataros"],["Axe Form","Kintaros"],["Gun Form","Ryutaros"],["Liner Form","Gabungan Imagin"]]},
+ {id:"kiva",n:"Kiva",y:2008,era:"Heisei",c:"#b5179e",p:"Wataru Kurenai",
+  s:"Dua era berjalan bersamaan, 1986 dan 2008, menghubungkan keluarga Kurenai. Wataru, pemuda pemalu pembuat biola, adalah Kiva yang melawan Fangire, makhluk penghisap Life Energy manusia.",
+  f:[["Kiva Form","Bentuk dasar"],["Garulu","Bentuk serigala"],["Basshaa","Bentuk air"],["Dogga","Bentuk kekuatan"],["Emperor","Bentuk Kiva Emperor"]]},
+ {id:"decade",n:"Decade",y:2009,era:"Heisei",c:"#e91e8c",p:"Tsukasa Kadoya",
+  s:"Dunia-dunia Rider mulai runtuh. Tsukasa Kadoya, fotografer tanpa ingatan, berpindah antar dunia Rider dan dijuluki penghancur dunia. Ia menjelajah dunia Kuuga hingga Kiva untuk menemukan jati dirinya.",
+  f:[["Decade","Bentuk dasar, magenta"],["Complete Form","Bentuk puncak dengan 9 Rider"],["Final Form Ride","Mengubah Rider lain menjadi senjata"],["Diend","Rider pencuri dimensi"]]},
+ {id:"w",n:"W (Double)",y:2009,era:"Heisei",c:"#2dc653",p:"Shotaro Hidari & Philip",
+  s:"Di kota Futo, Gaia Memory membuat orang menjadi monster Dopant. Detektif Shotaro Hidari dan Philip, pemilik pengetahuan luas, bergabung memakai Double Driver menjadi Kamen Rider W.",
+  f:[["CycloneJoker","Hijau-hitam, dasar"],["HeatMetal","Merah-perak, kekuatan"],["LunaTrigger","Kuning-biru, penembak"],["FangJoker","Bentuk buas"],["CycloneJokerGoldXtreme","Bentuk puncak"]]},
+ {id:"ooo",n:"OOO",y:2010,era:"Heisei",c:"#e63946",p:"Eiji Hino",
+  s:"Medal Core adalah sumber kekuatan monster Greeed yang haus akan keinginan. Eiji Hino, pria sederhana yang hanya ingin tangannya cukup panjang untuk menolong orang, menjadi OOO dengan kombinasi tiga Core Medal.",
+  f:[["Tatoba","Elang-Harimau-Belalang"],["Gatakiriba","Kombinasi kekuatan serangan"],["Latorartar","Kombinasi panas"],["Sagohzo","Kombinasi berat"],["Putotyra","Kombinasi ledakan"],["Super Tatoba","Bentuk puncak"]]},
+ {id:"fourze",n:"Fourze",y:2011,era:"Heisei",c:"#e8e8e8",p:"Gentaro Kisaragi",
+  s:"Gentaro Kisaragi pindah ke SMA Amanogawa dengan tekad berteman dengan semua orang. Ia memakai Fourze Driver melawan Zodiarts, dan membentuk klub Kamen Rider Klub bersama teman-teman barunya.",
+  f:[["Base States","Bentuk dasar"],["Fire States","Bentuk api"],["Elek States","Bentuk listrik"],["Magnet States","Bentuk magnet"],["Cosmic States","Bentuk kosmik"]]},
+ {id:"wizard",n:"Wizard",y:2012,era:"Heisei",c:"#ffb703",p:"Haruto Soma",
+  s:"Ritual Sabbath mengubah manusia berpotensi menjadi Phantom. Haruto Soma, yang berhasil menekan Phantom di dalam tubuhnya, menjadi penyihir harapan dengan ring dan menyelamatkan orang yang sedang terjerat.",
+  f:[["Flame Style","Gaya api, merah"],["Water Style","Gaya air, biru"],["Hurricane Style","Gaya angin, hijau"],["Land Style","Gaya tanah, kuning"],["Infinity Style","Bentuk puncak"]]},
+ {id:"gaim",n:"Gaim",y:2013,era:"Heisei",c:"#fb8500",p:"Kouta Kazuraba",
+  s:"Di kota Zawame, grup dance bertarung memakai Lockseed dalam Inves Game. Kouta Kazuraba mendapat Sengoku Driver dan menjadi Gaim, lalu terseret dalam rahasia hutan Helheim dan rencana besar Yggdrasill.",
+  f:[["Orange Arms","Bentuk dasar"],["Pine Arms","Bentuk nanas"],["Kachidoki Arms","Bentuk kuat"],["Kiwami Arms","Bentuk puncak"]]},
+ {id:"drive",n:"Drive",y:2014,era:"Heisei",c:"#e63946",p:"Shinnosuke Tomari",
+  s:"Roidmude, robot cerdas, menyebabkan peristiwa Global Freeze dan mulai menyerang manusia. Detektif Shinnosuke Tomari menjadi Drive dengan Drive Driver dan Shift Car untuk menghentikan mereka.",
+  f:[["Type Speed","Dasar, kecepatan"],["Type Wild","Kekuatan kasar"],["Type Technic","Teknik dan presisi"],["Type Formula","Mobil F1"],["Type Tridoron","Gabungan dengan Tridoron"]]},
+ {id:"ghost",n:"Ghost",y:2015,era:"Heisei",c:"#fb8500",p:"Takeru Tenkuji",
+  s:"Takeru Tenkuji mati saat melindungi teman, lalu bangkit kembali selama 99 hari. Ia harus mengumpulkan 15 Eyecon pahlawan sejarah untuk menghidupkan dirinya kembali, sambil melawan Ganma.",
+  f:[["Ore Damashii","Jiwa dasar"],["Musashi Damashii","Dua pedang"],["Edison Damashii","Bentuk pintar"],["Newton Damashii","Gravitasi"],["Mugen Damashii","Bentuk puncak"]]},
+ {id:"ex-aid",n:"Ex-Aid",y:2016,era:"Heisei",c:"#ff4f9a",p:"Emu Hojo",
+  s:"Virus game Bugster menyerang manusia. Emu Hojo, dokter magang sekaligus gamer jenius, memakai Gamer Driver dan Gashat untuk melawan virus, serta menyembuhkan pasien dengan permainan.",
+  f:[["Level 1","Bentuk dasar, besar dan lucu"],["Level 2","Bentuk standar"],["Maximum Gamer Level 99","Bentuk kuat"],["Hyper Muteki","Bentuk puncak tak terkalahkan"],["Genm","Rider rival"]]},
+ {id:"build",n:"Build",y:2017,era:"Heisei",c:"#3a86ff",p:"Sento Kiryu",
+  s:"Kotak Pandora membuat Jepang terbelah tiga wilayah. Sento Kiryu, ilmuwan jenius, memakai Build Driver dengan Full Bottle untuk melawan Smash dan kekuatan Faust, sambil membongkar misteri kotak itu.",
+  f:[["RabbitTank","Dasar, merah-biru"],["GorillaDiamond","Kuat"],["Genius Form","Bentuk lanjutan"],["Cross-Z","Rider lain"],["Cross-Z Magma","Bentuk Cross-Z penguat"]]},
+ {id:"zi-o",n:"Zi-O",y:2018,era:"Heisei",c:"#f72585",p:"Sougo Tokiwa",
+  s:"Sougo Tokiwa bercita-cita menjadi raja yang baik, tapi masa depannya adalah Raja Iblis Oma Zi-O. Ia memakai Ridewatch untuk berpindah masa dan menyelamatkan dunia, sambil berjuang mengubah takdirnya sendiri.",
+  f:[["Zi-O","Bentuk dasar"],["Zi-O II","Bentuk lanjutan"],["Zi-O Trinity","Bentuk tiga kekuatan"],["Grand Zi-O","Bentuk puncak"],["Geiz","Rider dari masa depan"]]},
+ // ---------- ERA REIWA ----------
+ {id:"zero-one",n:"Zero-One",y:2019,era:"Reiwa",c:"#ffd60a",p:"Aruto Hiden",
+  s:"Robot berintelijensi bernama Humagear telah menjadi bagian kehidupan. Aruto Hiden, presiden perusahaan yang tadinya komedian, memakai Zero-One Driver untuk melawan Magia yang memberontak, dan berusaha menjaga hubungan manusia-robot.",
+  f:[["Rising Hopper","Bentuk dasar"],["Metal Cluster Hopper","Bentuk logam"],["Shining Hopper","Bentuk lanjutan"],["Shining Assault Hopper","Bentuk puncak"]]},
+ {id:"saber",n:"Saber",y:2020,era:"Reiwa",c:"#e63946",p:"Touma Kamiyama",
+  s:"Novelis Touma Kamiyama memakai buku Wonder Ride Book dan Saber Driver untuk menjaga dunia imajinasi. Ia bergabung dengan Ksatria Pedang untuk melawan Megid, sambil mencari arti sebuah cerita.",
+  f:[["Brave Dragon","Bentuk dasar"],["Primitive Dragon","Bentuk lanjutan"],["Dragonic Knight","Bentuk gabungan"],["Blades","Rider pendukung"],["Espada","Rider pendukung"]]},
+ {id:"revice",n:"Revice",y:2021,era:"Reiwa",c:"#ff4f9a",p:"Ikki Igarashi & Vice",
+  s:"Ikki Igarashi mendapatkan Vistamp dan bertarung bersama iblis Vice yang tinggal di dalam dirinya. Duo ini menghadapi organisasi Deadmans, sambil mempelajari arti keluarga dan kerja sama.",
+  f:[["Rex Genome","Bentuk dasar Revi"],["Bat Genome","Bentuk dasar Vice"],["Live","Rider pendukung"],["Evil","Rider pendukung"]]},
+ {id:"geats",n:"Geats",y:2022,era:"Reiwa",c:"#ff7b00",p:"Ace Ukiyo",
+  s:"Desire Grand Prix adalah permainan bertahan hidup yang menjanjikan 'dunia ideal' bagi pemenangnya. Ace Ukiyo, penyuka rubah, ikut serta dengan sabuk Desire Driver dan menghadapi pilihan sulit tentang cita-cita.",
+  f:[["Magnum Boost Form","Bentuk dasar"],["Boost Form","Bentuk lanjutan"],["Ninja Form","Bentuk ninja"],["Buffa / Tycoon","Rider lain"]]},
+ {id:"gotchard",n:"Gotchard",y:2023,era:"Reiwa",c:"#00b4d8",p:"Hotaro Ichinose",
+  s:"Hotaro Ichinose bertemu Chemy, makhluk kartu hasil alkimia. Ia menjadi Gotchard dan menjaga umat manusia dari bahaya kartu Chemy yang disalahgunakan, bersama para Hunter.",
+  f:[["Steamhopper","Bentuk dasar"],["Berbagai Chemy","Kartu penambah kekuatan"]]},
+ {id:"gavv",n:"Gavv",y:2024,era:"Reiwa",c:"#ff006e",p:"Shouma Hanaoka",
+  s:"Shouma Hanaoka mencari jawaban tentang keluarga dan Gochizo, makanan yang menjadi sumber kekuatan. Ia menjadi Gavv untuk menghadapi musuh yang mengancam manusia. (Detail cerita bisa kamu lengkapi dari sumber resmi.)",
+  f:[["Gavv","Rider utama"],["Berbagai Gochizo","Sumber kekuatan"]]},
+ {id:"zeztz",n:"Zeztz",y:2025,era:"Reiwa",c:"#8d99ae",p:"(Lengkapi sendiri)",
+  s:"Seri Reiwa ketujuh sebelum Myth. Isi sinopsis dan form lengkap bisa kamu tambahkan dari sumber resmi Toei atau TV Asahi.",
+  f:[["Zeztz","Rider utama"]]},
+ {id:"myth",n:"Myth (MY-TH)",y:2026,era:"Reiwa",c:"#ffb703",p:"Sora Otosumi",
+  s:"Seri Reiwa kedelapan, tayang mulai 6 September 2026 di TV Asahi, sekaligus peringatan 55 tahun Kamen Rider. Menurut pengumuman resmi, ceritanya berlatar 100 tahun sebelum cerita utama. Rider utama memakai MY-TH Driver, dengan tema 12 zodiak dan sistem Ride Egg. Rider lain: Maou, Rid, Tigre, Jyao, dan Datt.",
+  f:[["MY-TH","Rider utama, sabuk MY-TH Driver"],["Maou","Rider kucing merah"],["Rid","Rider rival"],["Tigre","Rider harimau"],["Jyao","Rider kuat"],["Datt","Rider kelinci"]]}
+];
+
+// Banner: folder "banner/", cari file banner.png / .jpg / .jpeg / .webp
+(function cariBanner() {
+  const kandidat = ["banner","banner1","header"].flatMap(n => ["png","jpg","jpeg","webp"].map(e => "banner/" + n + "." + e));
+  (function coba(i) {
+    if (i >= kandidat.length) return;
+    const img = new Image();
+    img.onload = () => document.documentElement.style.setProperty("--banner", `url("${kandidat[i]}")`);
+    img.onerror = () => coba(i + 1);
+    img.src = kandidat[i];
+  })(0);
+})();
+
+const nav = document.getElementById("nav");
+const content = document.getElementById("content");
+const menu = document.getElementById("menu");
+const root = document.documentElement;
+const ERAS = ["Heisei","Reiwa"];
+// Nama file gambar yang beda dari id rider (folder: gambar/)
+const NAMA_GAMBAR = {"555":"faiz","den-o":"den o","ex-aid":"ex aid","zero-one":"zero one","zi-o":"zio"};
+
+// Logo: folder "logo/", otomatis coba beberapa format (png, jpg, jpeg, webp, svg)
+const EKSTENSI = ["png","jpg","jpeg","webp","svg"];
+function daftarLogo(r) {
+  const nama = [...new Set([NAMA_GAMBAR[r.id], r.id].filter(Boolean))];
+  return nama.flatMap(n => EKSTENSI.map(e => "logo/" + encodeURI(n) + "." + e));
+}
+function logoImg(r, kelas) {
+  const d = daftarLogo(r);
+  return `<img class="${kelas}" src="${d[0]}" alt="Logo ${r.n}" data-i="0" data-d='${JSON.stringify(d)}'
+    onerror="logoGagal(this)">`;
+}
+// Video henshin: folder "henshin/", otomatis coba mp4, webm, mov
+const TIPE_VIDEO = {mp4:"video/mp4", webm:"video/webm", mov:"video/quicktime"};
+function videoHenshin(r) {
+  const nama = [...new Set([NAMA_GAMBAR[r.id], r.id].filter(Boolean))];
+  const src = nama.flatMap(n => Object.keys(TIPE_VIDEO).map(e => ({u:"henshin/" + encodeURI(n) + "." + e, t:TIPE_VIDEO[e]})));
+  const pesan = `Video henshin belum ada.<br>Taruh di henshin/${r.id}.mp4`;
+  return `<div class="video-box"><video controls preload="metadata" playsinline>` +
+    src.map((s, i) => `<source src="${s.u}" type="${s.t}"` +
+      (i === src.length - 1 ? ` onerror="this.closest('.video-box').innerHTML='<div class=video-kosong>${pesan}</div>'"` : "") + `>`).join("") +
+    `Browser kamu tidak mendukung video.</video></div>`;
+}
+function logoGagal(img) {
+  const d = JSON.parse(img.dataset.d), i = +img.dataset.i + 1;
+  if (i < d.length) { img.dataset.i = i; img.src = d[i]; } else { img.remove(); }
+}
+
+// Bangun menu
+let html = '<a class="home" data-id="home">Halaman Utama</a>';
+ERAS.forEach(e => {
+  html += `<div class="grup">Era ${e}</div>`;
+  RIDERS.filter(r => r.era === e).forEach(r => {
+    html += `<a data-id="${r.id}">${logoImg(r,"menu-logo")}<span>Kamen Rider ${r.n}</span><small>${r.y}</small></a>`;
+  });
+});
+nav.innerHTML = html;
+
+function tampil(id) {
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.id === id));
+  menu.classList.remove("open");
+  window.scrollTo(0, 0);
+  if (id === "home") return halamanUtama();
+  const i = RIDERS.findIndex(r => r.id === id);
+  const r = RIDERS[i];
+  root.style.setProperty("--accent", r.c);
+  const prev = RIDERS[i - 1], next = RIDERS[i + 1];
+  content.innerHTML = `
+    <div class="hero">
+      <div class="foto"><img src="gambar/${encodeURI(NAMA_GAMBAR[r.id] || r.id)}.jpg" alt="Kamen Rider ${r.n}"
+        onerror="this.parentNode.innerHTML='Gambar tidak ditemukan'"></div>
+      <div class="info">
+        <h2>Kamen Rider ${r.n}</h2>
+        <p class="meta"><b>Tahun:</b> ${r.y}<br><b>Era:</b> ${r.era}<br><b>Tokoh utama:</b> ${r.p}</p>
+        <h3>Sinopsis</h3>
+        <p class="sinopsis">${r.s}</p>
+      </div>
+    </div>
+    <h3>Video Henshin</h3>
+    ${videoHenshin(r)}
+    <h3>Form utama</h3>
+    <div class="forms">${r.f.map(f => `<div><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join("")}</div>
+    <div class="nav-bawah">
+      ${prev ? `<button data-go="${prev.id}">← ${prev.n}</button>` : "<span></span>"}
+      ${next ? `<button data-go="${next.id}">${next.n} →</button>` : "<span></span>"}
+    </div>`;
+}
+
+function halamanUtama() {
+  root.style.setProperty("--accent", "#e5e5e5");
+  const gb = r => "gambar/" + encodeURI(NAMA_GAMBAR[r.id] || r.id) + ".jpg";
+  const terbaru = RIDERS[RIDERS.length - 1];
+  content.innerHTML = `
+    <div class="beranda-hero">
+      <div class="kecil">Informasi Kamen Rider</div>
+      <h2>KAMEN <span>RIDER</span></h2>
+      <p>Telusuri perjalanan pahlawan bertopeng dari Kuuga di tahun 2000 sampai Myth di tahun 2026. Baca sinopsis dan form utama tiap serial.</p>
+      <div class="stat">
+        <div><b>${RIDERS.length}</b><span>Serial</span></div>
+        <div><b>2</b><span>Era</span></div>
+        <div><b>${RIDERS[0].y}–${terbaru.y}</b><span>Rentang tahun</span></div>
+      </div>
+      <div class="tombol">
+        <button class="utama" data-go="${RIDERS[0].id}">Mulai dari Kuuga</button>
+        <button data-go="${terbaru.id}">Rider terbaru: ${terbaru.n}</button>
+      </div>
+    </div>
+    <input class="cari" id="cari" type="search" placeholder="Cari rider, misalnya Build atau 2017..." aria-label="Cari rider">
+    <p class="kosong" id="kosong">Rider tidak ditemukan.</p>
+    ${ERAS.map(e => {
+      const daftar = RIDERS.filter(r => r.era === e);
+      return `<div class="era" data-era><h3 class="era-judul">Era ${e} <small>${daftar[0].y}–${daftar[daftar.length-1].y}</small></h3>
+        <div class="kartu-grid">${daftar.map(r => `
+          <button class="kartu" style="--c:${r.c}" data-go="${r.id}" data-cari="${(r.n+" "+r.y+" "+r.p).toLowerCase()}">
+            <div class="thumb">${logoImg(r,"logo-kartu")}</div>
+            <div class="teks"><b>${r.n}</b><small>${r.y}</small></div>
+          </button>`).join("")}</div></div>`;
+    }).join("")}`;
+
+  document.getElementById("cari").addEventListener("input", ev => {
+    const q = ev.target.value.trim().toLowerCase();
+    let ada = 0;
+    content.querySelectorAll(".kartu").forEach(k => {
+      const cocok = k.dataset.cari.includes(q);
+      k.style.display = cocok ? "" : "none";
+      if (cocok) ada++;
+    });
+    content.querySelectorAll("[data-era]").forEach(s => {
+      s.style.display = s.querySelector('.kartu:not([style*="none"])') ? "" : "none";
+    });
+    document.getElementById("kosong").style.display = ada ? "none" : "block";
+  });
+}
+
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-id],[data-go]");
+  if (a) tampil(a.dataset.id || a.dataset.go);
+});
+document.getElementById("burger").onclick = () => menu.classList.toggle("open");
+tampil("home");
+
+</script>
+</body>
+</html>
